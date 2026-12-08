@@ -10,9 +10,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 .room { border: 1px solid #DCDFE4; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fff; }
 .room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .room-name { font-size: 15px; font-weight: 700; }
-.grid { display: grid; grid-template-columns: 150px 1fr; row-gap: 3px; column-gap: 8px; }
+.grid { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); row-gap: 3px; column-gap: 8px; }
 .lbl { color: #44546F; font-size: 12px; font-weight: 600; padding-top: 2px; }
-.val { font-size: 14px; }
+.val { font-size: 14px; overflow-wrap: anywhere; }
 .yes { color: #216E4E; font-weight: 600; }
 .no { color: #AE2E24; font-weight: 600; }
 .empty { color: #626F86; margin: 6px 0 12px; }
