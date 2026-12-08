@@ -1,0 +1,106 @@
+<!doctype html>
+  <html>
+  <head>
+  <meta charset="utf-8">
+  <title>Room details</title>
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+  <style>
+  * { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+padding: 14px 16px 10px;
+margin: 0;
+color: #172B4D;
+}
+label {
+  display: block;
+margin-top: 12px;
+font-size: 12px;
+font-weight: 600;
+color: #44546F;
+}
+input[type="text"], input[type="date"], select {
+  width: 100%;
+padding: 7px 8px;
+margin-top: 4px;
+border: 1px solid #DCDFE4;
+border-radius: 4px;
+font-size: 14px;
+}
+.checkbox-row {
+  display: flex;
+align-items: center;
+gap: 8px;
+margin-top: 14px;
+}
+.checkbox-row label {
+  margin: 0;
+font-weight: 500;
+color: #172B4D;
+}
+.actions {
+  display: flex;
+justify-content: space-between;
+margin-top: 18px;
+}
+.actions-right { display: flex; gap: 8px; }
+button {
+  padding: 8px 14px;
+border: none;
+border-radius: 4px;
+font-size: 14px;
+cursor: pointer;
+}
+button.primary { background: #0C66E4; color: #fff; }
+button.secondary { background: #F1F2F4; color: #172B4D; }
+button.danger { background: #fff; color: #AE2E24; border: 1px solid #FFD5D2; }
+#roomName { font-size: 15px; font-weight: 600; }
+</style>
+  </head>
+  <body>
+  <form id="roomForm">
+  <label for="name">Room name</label>
+  <input type="text" id="name" placeholder="e.g. Kitchen, Walk-in Robe" required>
+
+  <label for="materialType">Material type</label>
+  <select id="materialType">
+  <option value="">Select...</option>
+  <option>Laminate</option>
+  <option>Thermolaminated</option>
+  <option>2 Pac</option>
+  <option>Veneer</option>
+  <option>Solid Wood</option>
+  <option>Other</option>
+  </select>
+
+  <label for="colour">Door / panel colour</label>
+  <input type="text" id="colour" placeholder="e.g. Matte White">
+
+  <label for="supplier">Door / panel supplier</label>
+  <input type="text" id="supplier" placeholder="e.g. Polytec">
+
+<div class="checkbox-row">
+  <input type="checkbox" id="materialsOrdered">
+  <label for="materialsOrdered">Materials ordered</label>
+  </div>
+
+  <label for="installDate">Tentative installation date</label>
+<input type="date" id="installDate">
+
+<div class="checkbox-row">
+<input type="checkbox" id="installationCompleted">
+  <label for="installationCompleted">Installation completed</label>
+  </div>
+
+  <div class="actions">
+  <button type="button" id="deleteBtn" class="danger" style="display:none;">Delete room</button>
+  <div class="actions-right">
+  <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+  <button type="submit" class="primary">Save</button>
+  </div>
+  </div>
+  </form>
+  <script src="./room-form.js"></script>
+  </body>
+  </html>
+  
