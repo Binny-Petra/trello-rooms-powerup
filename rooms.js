@@ -53,9 +53,15 @@ listEl.innerHTML = '<p class="empty">No rooms added yet.</p>';
 } else {
 listEl.innerHTML = rooms.map(roomHtml).join('');
 }
-return t.sizeTo('#content');
+return fit();
 });
 }
+
+function fit() {
+var h = document.getElementById('content').scrollHeight + 24;
+return t.sizeTo(h);
+}
+window.addEventListener('load', function () { setTimeout(fit, 300); });
 
 listEl.addEventListener('click', function (e) {
 var b = e.target.closest('[data-edit]');
