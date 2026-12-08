@@ -60,15 +60,17 @@ height: 520
 },
 
 'card-back-section': function (t) {
+return loadRooms(t).then(function (rooms) {
 return {
 title: 'Rooms',
 icon: ROOM_ICON,
 content: {
 type: 'iframe',
 url: t.signUrl('./rooms.html?mode=section'),
-height: 150
+height: 70 + rooms.length * 185
 }
 };
+});
 },
 
 'card-badges': function (t) {
