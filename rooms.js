@@ -20,12 +20,16 @@ function yesNo(v) {
 return v ? '<span class="yes">Yes</span>' : '<span class="no">No</span>';
 }
 
-function openForm(idx) {
+function openForm(idx, evt) {
 var q = [];
 if (idx !== null) q.push('edit=' + idx);
-if (!inSection) q.push('from=list');
-var url = './room-form.html' + (q.length ? '?' + q.join('&') : '');
-return t.popup({ title: idx !== null ? 'Edit Room' : 'Add Room', url: url, height: 520 });
+q.push(inSection ? 'ctx=modal' : 'from=list');
+var url = './room-form.html?' + q.join('&');
+var title = idx !== null ? 'Edit Room' : 'Add Room';
+if (inSection) {
+return t.modal({ title: title, url: url, height: 560, fullscreen: false });
+}
+return t.popup({ title: title, url: url, height: 520, mouseEvent: evt });
 }
 
 function roomHtml(r, i) {
@@ -55,11 +59,11 @@ return t.sizeTo('#content');
 
 listEl.addEventListener('click', function (e) {
 var b = e.target.closest('[data-edit]');
-if (b) openForm(parseInt(b.getAttribute('data-edit'), 10));
+if (b) openForm(parseInt(b.getAttribute('data-edit'), 10), e);
 });
 
-addBtn.addEventListener('click', function () {
-openForm(null);
+addBtn.addEventListener('click', function (e) {
+openForm(null, e);
 });
 
 t.render(function () {
