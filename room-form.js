@@ -2,6 +2,7 @@ var t = TrelloPowerUp.iframe();
 var params = new URLSearchParams(window.location.search);
 var editIdx = params.has('edit') ? parseInt(params.get('edit'), 10) : null;
 var fromList = params.get('from') === 'list';
+var inModal = params.get('ctx') === 'modal';
 
 var nameEl = document.getElementById('name');
 var materialTypeEl = document.getElementById('materialType');
@@ -15,6 +16,9 @@ var cancelBtn = document.getElementById('cancelBtn');
 var form = document.getElementById('roomForm');
 
 function done() {
+if (inModal) {
+return t.closeModal();
+}
 if (fromList) {
 return t.popup({ title: 'Rooms', url: './rooms.html', height: 520 });
 }
@@ -36,7 +40,7 @@ if (editIdx !== null && rooms[editIdx]) {
 fillForm(rooms[editIdx]);
 deleteBtn.style.display = 'inline-block';
 }
-t.sizeTo('#roomForm');
+if (!inModal) t.sizeTo('#roomForm');
 });
 
 cancelBtn.addEventListener('click', function () {
